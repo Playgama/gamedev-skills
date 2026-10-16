@@ -15,9 +15,9 @@ The bundled files:
 
 | File | What it is |
 |---|---|
-| `assets/playgama-ai-logo.svg`, `.png` | The official Playgama AI logo (591×133): a purple pill with the playgama wordmark, and a grey box flush against it with "AI" cut out. The PNG is 4x, transparent |
+| assets/playgama-ai-logo.svg and .png | The official Playgama AI logo (591×133): a purple pill with the playgama wordmark, and a grey box flush against it with "AI" cut out. The PNG is 4x, transparent |
 | `assets/template/` | A starter HyperFrames video, 1920x1080: the sting, three gameplay slots, a title, an end card, music and voice tracks. One theme block at the top holds the game's look |
-| `assets/sting-preview.mp4` | The intro animation as it should look, handing over to a placeholder where the game's video starts |
+| assets/sting-preview.webp | The intro animation as it should look, as an animated picture, handing over to a placeholder where the game's video starts |
 | `assets/sting.html` | The intro animation alone, in plain CSS (7 KB, no libraries): drop it into any page or video tool |
 | `assets/playgama-ai-sting.html` | The same animation as a review page with play, speed and scrub controls, and the timeline and colours spelled out. Open it in a browser and drop a screenshot of the game on it to see the logo over the game, or hand it to a designer |
 | `scripts/film.mjs`, `scripts/vclock.js` | Film any web game frame by frame into a smooth MP4 at any size |
@@ -129,7 +129,7 @@ review pages.
 
 Its logo and the link, nothing else. Playgama's purple and dark plate belong to the logo and the sting, not to the
 video.
-- **The logo** is `assets/playgama-ai-logo.svg`, the official file: a purple `#9747ff` pill with the white wordmark,
+- **The logo** is the official file assets/playgama-ai-logo.svg: a purple `#9747ff` pill with the white wordmark,
   and a grey `#d2d2d2` box with "AI" cut out of it.
   - Use it as it is: don't recolour it, stretch it, add effects, change its gaps or redraw it.
   - The "AI" is a hole, so it shows whatever is behind the logo.
@@ -142,7 +142,7 @@ video.
 
 Playgama's ident, like a publisher's logo before a trailer: about 3 seconds, ready-made in
 `assets/template/index.html`. It keeps its own colours and timing in every video; everything after it is the game's.
-`assets/sting-preview.mp4` shows it handing over to a placeholder. To see it over the developer's game, take a
+The animated picture assets/sting-preview.webp shows it handing over to a placeholder. To see it over the developer's game, take a
 screenshot or a clip of the game (see "Pictures of the game").
 
 - **Build:** on onyx with a soft purple glow, the purple pill grows out from its centre (0.05 s, over 0.55 s). The

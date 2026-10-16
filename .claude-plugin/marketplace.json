@@ -8,7 +8,7 @@
     {
       "name": "gamedev-skills",
       "source": "./",
-      "description": "Agent skills for game developers. playgama-game-video makes a video about your web game in the game's own look, opening on the Playgama AI sting."
+      "description": "Agent skills for game developers: a video about your web game in its own look, Playgama telemetry turned into checked numbers and ranked ideas, assets that load fast, and a game that holds 60 fps on a phone."
     }
   ]
 }

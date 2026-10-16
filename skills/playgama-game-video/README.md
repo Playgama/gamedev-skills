@@ -163,8 +163,10 @@ switches off its telemetry.
 | `assets/template/` | A HyperFrames starter video: the sting, gameplay slots, a title, an end card, and one theme block for the game's look |
 | `assets/sting.html` | The intro sting alone, in plain CSS |
 | `assets/playgama-ai-sting.html` | The sting as a review page. Drop a screenshot of your game on it to see the logo over your game |
-| `assets/sting-preview.mp4` | A preview of the sting |
-| `assets/playgama-ai-logo.svg`, `.png` | The official Playgama AI logo |
+| assets/sting-preview.webp | A preview of the sting, as an animated picture (below) |
+| assets/playgama-ai-logo.svg and .png | The official Playgama AI logo |
+
+![The Playgama AI sting that opens the template](assets/sting-preview.webp)
 
 The kit ships no game footage: every picture of your game is filmed from your game.
 
@@ -184,5 +186,5 @@ The code and texts are licensed under the
 [Apache License 2.0](https://github.com/Playgama/gamedev-skills/blob/main/LICENSE).
 
 The Playgama and Playgama AI names and logos belong to Playgama and are not covered by that licence. That includes
-`assets/playgama-ai-logo.svg`, `assets/playgama-ai-logo.png` and the sting made from them.
+the logo files in assets/ (playgama-ai-logo.svg and playgama-ai-logo.png) and the sting made from them.
 [`TRADEMARKS.md`](https://github.com/Playgama/gamedev-skills/blob/main/TRADEMARKS.md) says how you may use them.

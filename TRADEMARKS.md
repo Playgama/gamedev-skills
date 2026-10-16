@@ -6,7 +6,7 @@ to use them (its section 6).
 
 That includes:
 - the logo files, `skills/playgama-game-video/assets/playgama-ai-logo.svg` and `playgama-ai-logo.png`;
-- the intro sting drawn from them: `sting.html`, `playgama-ai-sting.html`, `sting-preview.mp4` and the sting in the
+- the intro sting drawn from them: `sting.html`, `playgama-ai-sting.html`, `sting-preview.webp` and the sting in the
   video template, all in `skills/playgama-game-video/assets/`.
 
 ## You may

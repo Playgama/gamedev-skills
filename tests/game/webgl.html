@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- A tiny WebGL "game" for tests/smoke.mjs: each frame it makes ?calls= draw calls of one triangle each and spends
+     ?js= milliseconds of JS, so the performance probe's counts can be checked against known numbers. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Smoke test WebGL game</title>
+<style>html, body { margin: 0; height: 100%; background: #12202e; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+  const q = new URLSearchParams(location.search);
+  const CALLS = +(q.get('calls') || 10), JS = +(q.get('js') || 0);
+  const c = document.getElementById('c');
+  const gl = c.getContext('webgl2') || c.getContext('webgl');
+  window.game = { ready: false, webgl: !!gl };
+  if (gl) {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a; uniform vec2 o; void main() { gl_Position = vec4(a * 0.05 + o, 0.0, 1.0); }'));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float; void main() { gl_FragColor = vec4(0.2, 0.8, 0.4, 1.0); }'));
+    gl.linkProgram(p); gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 1, -1, -1, 1, -1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(p, 'a'), o = gl.getUniformLocation(p, 'o');
+    gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const frame = (now) => {
+      gl.viewport(0, 0, c.width = innerWidth, c.height = innerHeight);
+      gl.clearColor(0.07, 0.13, 0.18, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      for (let i = 0; i < CALLS; i++) { gl.uniform2f(o, Math.sin(i + now / 500) * 0.9, Math.cos(i * 1.7) * 0.9); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      const end = performance.now() + JS; while (performance.now() < end) { /* the game's update, on purpose */ }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  setTimeout(() => { window.game.ready = true; }, 200);
+</script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 name: test
 
-# The skill's scripts on Linux and Windows (macOS is where it was made): tests/smoke.mjs films a tiny canvas game,
-# samples its colours, makes a draft voice and a video folder.
+# The skills' scripts on Linux and Windows (macOS is where they were made): tests/smoke.mjs films a tiny canvas game,
+# samples its colours, makes a draft voice and a video folder, makes a telemetry snapshot, measures a WebGL page and
+# runs the asset pipeline.
 on:
   push:
     paths: ['skills/**', 'tests/**', '.github/workflows/test.yml']
@@ -26,8 +27,9 @@ jobs:
       - name: ffmpeg (Windows)
         if: runner.os == 'Windows'
         run: choco install ffmpeg -y --no-progress
-      - run: npm i --no-save puppeteer
+      - run: npm i --no-save puppeteer @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
       - run: node tests/smoke.mjs
         env:
-          # Ubuntu 24.04's AppArmor blocks Chrome's sandbox for unprivileged users
-          CHROME_ARGS: ${{ runner.os == 'Linux' && '--no-sandbox' || '' }}
+          # Ubuntu 24.04's AppArmor blocks Chrome's sandbox for unprivileged users; no GPU on the runners, so WebGL
+          # runs on SwiftShader
+          CHROME_ARGS: ${{ runner.os == 'Linux' && '--no-sandbox --enable-unsafe-swiftshader' || '--enable-unsafe-swiftshader' }}

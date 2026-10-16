@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.2.0: 2026-10-15
+
+Two skills that make a loop from a game's Playgama telemetry to its next build:
+
+- `playgama-metrics-snapshot`: reads the telemetry through the Playgama MCP, every number with its unit, period and
+  source. It asks before writing files; saved, the answers go into `analytics-data/` byte for byte, and
+  `scripts/snapshot.mjs` records each one's tool, arguments, period, freshness and SHA-256, flags an
+  answer processed before its period ended and pages left unfetched, refuses tokens in arguments and answers about
+  another game, and keeps the folder out of git.
+- `game-engagement-ideas`: finds where players drop off and writes ranked, testable ideas into `docs/ideas.md`, each
+  with its observation, cause, change and validation.
+
+Two skills for building the game:
+
+- `web-game-assets`: CC0 assets picked and downloaded before the build, sound from packs, one palette texture per
+  pack, and `scripts/assets.mjs`, a one-command pipeline. It compresses glTF models with meshopt, keeps every node,
+  mesh, material and animation name (and fails rather than lose one), names the nodes quantization moved, turns WAV into
+  mp3, leaves art-tool files out, and skips what hasn't changed.
+- `web-game-performance`: numbers before changes. `scripts/perf.mjs` measures frame time, JS time per frame, draw
+  calls and triangles in headless Chrome after a warm-up, and compares runs; `scripts/probe.js` shows the same numbers
+  on a real phone. Fix JS first, then draw calls, then the GPU; cap touch devices at 60 fps; no adaptive quality in
+  the warm-up.
+- Running the game, measuring it, taking screenshots and playing it through are on request: the skills do them when
+  the developer asks to check performance or how the game looks, and otherwise say what stays unchecked.
+
+The smoke test checks `snapshot.mjs`, measures a WebGL page with known draw calls and JS time, and runs the asset
+pipeline; CI runs WebGL on SwiftShader.
+
+## 1.1.1: 2026-10-13
+
+- The sting's preview is an animated WebP picture (122 KB) instead of an MP4, and the README shows it. Plugin
+  directories accept text, pictures and fonts in a plugin.
+- The skill names its bundled pictures in plain text, not in code formatting, as the directories ask.
+
 ## 1.1.0: 2026-10-07
 
 Tested end to end: the published repository, downloaded fresh, made a 32-second trailer of SKY SHIFT in the game's
