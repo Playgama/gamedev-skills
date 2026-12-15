@@ -22,6 +22,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { OS, need, hint, KEY_FILE, findKey } from './system.mjs';
 
 const [cmd, file] = process.argv.slice(2);
@@ -106,15 +107,19 @@ const SYNTH = {
     { model_id: model, transcript: text, voice, language: cfg.language || 'en',
       output_format: { container: 'mp3', sample_rate: 44100, bit_rate: 128000 } })),
   // a system voice, free and offline, for timing the edit before paying for takes: macOS's say, Windows' own voices
-  // (System.Speech, through PowerShell), espeak-ng on Linux
+  // (System.Speech, through draft-voice.ps1), espeak-ng on Linux
   draft: async (_, text, near, out) => {
     if (OS === 'macOS') {
       execFileSync('say', [...(voice ? ['-v', voice] : []), '--file-format=WAVE', '--data-format=LEI16@24000', '-o', out, text]);
     } else if (OS === 'Windows') {
-      const q = (v) => `'${String(v).replace(/'/g, "''")}'`;
-      execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
-        'Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; ' +
-        (voice ? `$s.SelectVoice(${q(voice)}); ` : '') + `$s.SetOutputToWaveFile(${q(out)}); $s.Speak(${q(text)}); $s.Dispose()`]);
+      process.env.PGV_DRAFT_TEXT = text;
+      process.env.PGV_DRAFT_OUT = out;
+      process.env.PGV_DRAFT_VOICE = voice || '';
+      try {
+        execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-File', fileURLToPath(new URL('./draft-voice.ps1', import.meta.url))]);
+      } catch (e) {
+        throw new Error(`${String(e.stderr || e.message).trim().split('\n')[0]} (PowerShell has to allow local scripts, execution policy RemoteSigned; or record the lines yourself)`);
+      }
     } else {
       try { execFileSync('espeak-ng', [...(voice ? ['-v', voice] : []), '-w', out, text]); } catch (e) {
         throw new Error(e.code === 'ENOENT' ? `espeak-ng is not installed: ${hint('espeak-ng')}` : String(e.message).split('\n')[0]);

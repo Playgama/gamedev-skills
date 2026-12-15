@@ -76,11 +76,12 @@ await step('draft voice', async () => {
 });
 await step('new video folder', async () => {
   const v = path.join(tmp, 'video');
-  await node('new-video.mjs', [v, '--no-install']);
-  for (const f of ['index.html', 'gsap.min.js', '.gitignore', 'clips', 'audio', 'fonts/OFL.txt']) {
+  await node('new-video.mjs', [v]);
+  for (const f of ['index.html', 'gsap.min.js', '.gitignore', 'package.json', 'clips', 'audio', 'fonts/OFL.txt',
+    'fonts/dm-mono-400-latin.woff2', 'fonts/dm-mono-500-latin.woff2']) {
     if (!existsSync(path.join(v, f))) throw new Error(`no ${f}`);
   }
-  return 'index.html, gsap.min.js, folders';
+  return 'index.html, gsap.min.js, fonts, folders';
 });
 await step('telemetry snapshot', async () => {
   const snap = path.join(root, 'skills', 'playgama-metrics-snapshot', 'scripts');

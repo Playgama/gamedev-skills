@@ -29,7 +29,7 @@ showed up. Collect these first, and write only from them.
   2. `start_archive_upload` (the build is sent)
   3. `get_archive_status`: "Bridge SDK found · PASSED"
   4. `start_cover_upload` ×3 (the covers)
-  5. `publish_sandbox`: a public playable link
+  5. `publish_for_qualification`: a public playable link
 
 Where to find them:
 - **The agent's chat history.** Claude Code keeps it in `~/.claude/projects/<project>/<session>.jsonl`, Codex in

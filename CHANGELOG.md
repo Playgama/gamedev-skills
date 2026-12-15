@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.1: 2026-12-15
+
+Playgama renamed the sandbox to qualification on 2 December 2026, and its MCP tools with it: `publish_sandbox`,
+`get_sandbox_state` and `get_sandbox_share` are now `publish_for_qualification`, `get_qualification_state` and
+`get_qualification_share`.
+
+- `playgama-game-video` and `playgama-metrics-snapshot` name the new tools, and the loop in the READMEs ends in
+  qualification.
+
+`playgama-game-video`, after the checks in Anthropic's plugin portal:
+
+- The template's placeholder fonts are no longer in the repository. `new-video.mjs` downloads them from jsDelivr with
+  GSAP, each at an exact version and checked by hash.
+- `new-video.mjs` no longer installs puppeteer and `doctor.mjs --hyperframes` is gone. Both print the command instead,
+  so nothing is downloaded and run without the developer seeing it. Every printed command pins its version.
+- The Windows draft voice is a readable script, `draft-voice.ps1`, instead of a command built in code. It needs
+  PowerShell to allow local scripts (execution policy RemoteSigned).
+- The README shows its logo with Markdown image syntax, and the templates name no bundled picture.
+- TRADEMARKS.md and NOTICE describe the logo files, the sting and the fonts in words instead of file paths.
+
 ## 1.2.0: 2026-10-15
 
 Two skills that make a loop from a game's Playgama telemetry to its next build:

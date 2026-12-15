@@ -32,7 +32,7 @@ When it is saved, `scripts/snapshot.mjs` does the bookkeeping (Node 18+, macOS, 
 2. Settle the question, the UTC dates and the build before calling anything.
    - With no dates given, take the latest period with enough traffic for the question.
    - Dates are inclusive calendar days; the overview takes at most 31 of them.
-   - To compare builds, note when each went live (`get_sandbox_state`) and whether the answers split by `build` or
+   - To compare builds, note when each went live (`get_qualification_state`) and whether the answers split by `build` or
      `game_version`.
 3. **Ask whether to save the answers to files**, in the same message as any other question about the game or the
    period: "Save them as a snapshot in `analytics-data/`, so the numbers can be checked and compared later, or only
@@ -57,7 +57,7 @@ smallest view first:
 - **`get_game_telemetry_session_facts`** for the order of events, in a small filtered sample (an event, a field, a
   session or a user is required). Start with the default page; ask for the next only when it could change the
   conclusion. It leaves out `core_ping` and `performance_sample`: never filter it by them.
-- To tie the numbers to a release: `get_sandbox_state` and `get_archive_status`.
+- To tie the numbers to a release: `get_qualification_state` and `get_archive_status`.
 
 Don't walk every event, field and session to look complete. A set of answers that answers its question is finished.
 
