@@ -24,7 +24,7 @@ Your players' pseudonymized refs stay on your machine: a saved snapshot is kept 
 ```
 playgama-metrics-snapshot  ->  game-engagement-ideas  ->  you build the top idea  ->  playgama-publish
  the numbers, with sources      where players drop,         into a new version,         the new build in the
- (analytics-data/, if saved)    ranked ideas (ideas.md)     one idea per build          sandbox (Playgama plugin)
+ (analytics-data/, if saved)    ranked ideas (ideas.md)     one idea per build          qualification (Playgama plugin)
         ^---------------------- the next look at the numbers measures the new build ----------------'
 ```
 

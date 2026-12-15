@@ -7,7 +7,7 @@ renderer seeks it frame by frame. The template in `assets/template/` was checked
 ## Start from the template
 
 ```bash
-node scripts/new-video.mjs my-game-video     # the template, gsap.min.js, puppeteer; clips/ audio/ vo/ stills/
+node scripts/new-video.mjs my-game-video     # the template, gsap.min.js, placeholder fonts; clips/ audio/ vo/ stills/
 cd my-game-video
 npx hyperframes@0.8.38 check .               # lint + runtime + layout
 npx hyperframes@0.8.38 render . -o renders/my-game.mp4 --quality high
@@ -58,7 +58,7 @@ Every card wears the game's look: its panels' fill, outline and corners (`--game
 - **An agent's reply.** The same panel, appearing when the typing ends.
 - **The agent's steps.** Rows of `tool_name  what it did  ✓` in `"Game Code"`, the tick in `--game-highlight`, one appearing
   every half second as the voice names them, for example `create_application`, `start_archive_upload`,
-  `get_archive_status  PASSED`, `publish_sandbox  public link`.
+  `get_archive_status  PASSED`, `publish_for_qualification  public link`.
 - **Stills** (code, test output, web pages) go full frame. A slow push-in (scale 1 → 1.1 over the shot) toward a
   highlight box (a 2–4 px outline in `--game-highlight`) lands where the voice names it.
 - **A title over gameplay:** darken the bottom third in `--game-bg` and set two lines there in the game's fonts. Keep

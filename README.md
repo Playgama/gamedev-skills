@@ -31,7 +31,7 @@ numbers measures the new build:
 ```
 playgama-metrics-snapshot  ->  game-engagement-ideas  ->  you build the top idea  ->  playgama-publish
  the numbers, with sources      where players drop,         into a new version,         the new build in the
- (analytics-data/, if saved)    ranked ideas (ideas.md)     one idea per build          sandbox (Playgama plugin)
+ (analytics-data/, if saved)    ranked ideas (ideas.md)     one idea per build          qualification (Playgama plugin)
         ^---------------------- the next look at the numbers measures the new build ----------------'
 ```
 
@@ -116,4 +116,4 @@ it records any voice. For analytics, it saves every answer it reads and doesn't 
 
 The code and texts are licensed under the [Apache License 2.0](LICENSE). The Playgama and Playgama AI names and logos
 belong to Playgama and are not covered by that licence: [`TRADEMARKS.md`](TRADEMARKS.md) says how you may use them.
-[`NOTICE`](NOTICE) lists the copyright and the bundled fonts. Changes are in [`CHANGELOG.md`](CHANGELOG.md).
+[`NOTICE`](NOTICE) lists the copyright and the fonts. Changes are in [`CHANGELOG.md`](CHANGELOG.md).

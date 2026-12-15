@@ -1,7 +1,7 @@
 {
   "name": "gamedev-skills",
   "displayName": "Playgama gamedev skills",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Agent skills for game developers, from Playgama. playgama-game-video makes a video about your web game in the game's own look, opening on the Playgama AI sting. playgama-metrics-snapshot and game-engagement-ideas turn a game's Playgama telemetry into checked numbers and ranked, testable ideas. web-game-assets and web-game-performance pick and ship assets that load fast, and make the game hold 60 fps on a phone.",
   "author": {
     "name": "Playgama",

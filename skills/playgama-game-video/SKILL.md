@@ -21,7 +21,7 @@ The bundled files:
 | `assets/sting.html` | The intro animation alone, in plain CSS (7 KB, no libraries): drop it into any page or video tool |
 | `assets/playgama-ai-sting.html` | The same animation as a review page with play, speed and scrub controls, and the timeline and colours spelled out. Open it in a browser and drop a screenshot of the game on it to see the logo over the game, or hand it to a designer |
 | `scripts/film.mjs`, `scripts/vclock.js` | Film any web game frame by frame into a smooth MP4 at any size |
-| `scripts/doctor.mjs`, `scripts/new-video.mjs` | Check the machine and say what to install; make the video's folder (template, gsap, puppeteer) |
+| `scripts/doctor.mjs`, `scripts/new-video.mjs` | Check the machine and say what to install; make the video's folder (template, gsap, placeholder fonts) |
 | `scripts/palette.mjs` | The colours a game uses, sampled from its screenshots, for when its code has no theme |
 | `scripts/voice.mjs` | The voice-over: takes from ElevenLabs, OpenAI, Gemini or Cartesia (or a free draft voice), a page to pick them by ear, and the voice track with the music ducked under it |
 | `references/story-and-script.md` | Formats, beat sheets with real example lines, rules for on-screen material |
@@ -34,8 +34,10 @@ The bundled files:
 
 It works the same on macOS, Linux and Windows.
 1. `node scripts/doctor.mjs` checks the machine and says what to install on it.
-2. `node scripts/new-video.mjs <folder>` makes the video's folder: the template, `gsap.min.js`, and puppeteer for
-   filming. Run every later command from that folder.
+2. `node scripts/new-video.mjs <folder>` makes the video's folder: the template, with `gsap.min.js` and the placeholder
+   fonts downloaded into it.
+3. Install puppeteer in that folder for filming, about 150 MB with its Chrome, once. `new-video.mjs` and `doctor.mjs`
+   print the command for this system. Tell the developer first, and run every later command from that folder.
 
 - **To film:** Node 22+ (HyperFrames needs it), ffmpeg and ffprobe on the PATH, and puppeteer. `film.mjs` finds it in
   the folder it runs from, or next to the script. The game must run from a URL: a dev server, or a static server over
@@ -165,7 +167,7 @@ screenshot or a clip of the game (see "Pictures of the game").
   - Translate them into the video's language, but don't reword them.
   - Cut a long one with "[…]" rather than paraphrasing it.
   - Agent steps are the real tool calls in their real order, for example `create_application` →
-    `start_archive_upload` → `get_archive_status` (PASSED) → `publish_sandbox` (a public link).
+    `start_archive_upload` → `get_archive_status` (PASSED) → `publish_for_qualification` (a public link).
 - **Your own art only.** Show no other game's characters, logo or art, even when your game is "like" it: name the
   genre instead ("a horror escape game"), not another game.
 - **Playgama is said "play-GAH-ma".** English voices say "play-GAY-ma" unless you steer them
